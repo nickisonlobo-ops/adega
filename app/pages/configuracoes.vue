@@ -113,7 +113,7 @@
             type="text"
             maxlength="60"
             class="w-full max-w-sm border border-pink-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300"
-            placeholder="UpStudio"
+            placeholder="Adega Digital"
           />
         </div>
       </section>
@@ -125,28 +125,66 @@
         <!-- Temas pré-definidos -->
         <div class="space-y-4">
           <p class="text-sm font-medium text-gray-600">Temas prontos</p>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <button
-              v-for="tema in temasProntos"
-              :key="tema.nome"
-              type="button"
-              class="group relative rounded-xl border-2 overflow-hidden transition-all text-left"
-              :class="isTemaSelecionado(tema) ? 'border-gray-800 shadow-lg ring-1 ring-gray-800/20' : 'border-gray-200 hover:border-gray-300 hover:shadow-md'"
-              @click="aplicarTema(tema)"
-            >
-              <!-- Mini preview -->
-              <div class="h-8 w-full" :style="{ background: tema.cor_primaria_grad ? `linear-gradient(90deg, ${tema.cor_primaria}, ${tema.cor_primaria_grad})` : tema.cor_primaria }" />
-              <div class="p-2.5 space-y-1.5" :style="{ background: tema.cor_fundo }">
-                <div class="flex gap-1.5">
-                  <div class="w-8 h-5 rounded" :style="{ background: tema.cor_sidebar_grad ? `linear-gradient(135deg, ${tema.cor_sidebar}, ${tema.cor_sidebar_grad})` : tema.cor_sidebar, border: '1px solid rgba(0,0,0,0.06)' }" />
-                  <div class="flex-1 h-5 rounded" :style="{ background: tema.cor_card_grad ? `linear-gradient(135deg, ${tema.cor_card}, ${tema.cor_card_grad})` : tema.cor_card, border: '1px solid rgba(0,0,0,0.06)' }" />
+
+          <!-- Temas para Adegas -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black uppercase tracking-widest text-[#7d1535]">🍷 Adegas</span>
+              <div class="flex-1 h-px bg-red-100" />
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <button
+                v-for="tema in temasAdega"
+                :key="tema.nome"
+                type="button"
+                class="group relative rounded-xl border-2 overflow-hidden transition-all text-left"
+                :class="isTemaSelecionado(tema) ? 'border-gray-800 shadow-lg ring-1 ring-gray-800/20' : 'border-gray-200 hover:border-gray-300 hover:shadow-md'"
+                @click="aplicarTema(tema)"
+              >
+                <div class="h-8 w-full" :style="{ background: tema.cor_primaria_grad ? `linear-gradient(90deg, ${tema.cor_primaria}, ${tema.cor_primaria_grad})` : tema.cor_primaria }" />
+                <div class="p-2.5 space-y-1.5" :style="{ background: tema.cor_fundo }">
+                  <div class="flex gap-1.5">
+                    <div class="w-8 h-5 rounded" :style="{ background: tema.cor_sidebar_grad ? `linear-gradient(135deg, ${tema.cor_sidebar}, ${tema.cor_sidebar_grad})` : tema.cor_sidebar, border: '1px solid rgba(0,0,0,0.06)' }" />
+                    <div class="flex-1 h-5 rounded" :style="{ background: tema.cor_card_grad ? `linear-gradient(135deg, ${tema.cor_card}, ${tema.cor_card_grad})` : tema.cor_card, border: '1px solid rgba(0,0,0,0.06)' }" />
+                  </div>
+                  <p class="text-[10px] font-bold truncate" :style="{ color: tema.cor_card_texto }">{{ tema.nome }}</p>
                 </div>
-                <p class="text-[10px] font-bold truncate" :style="{ color: tema.cor_card_texto }">{{ tema.nome }}</p>
-              </div>
-              <div v-if="isTemaSelecionado(tema)" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-white shadow flex items-center justify-center">
-                <svg class="w-2.5 h-2.5 text-gray-800" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-              </div>
-            </button>
+                <div v-if="isTemaSelecionado(tema)" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-white shadow flex items-center justify-center">
+                  <svg class="w-2.5 h-2.5 text-gray-800" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Temas gerais -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black uppercase tracking-widest text-gray-400">Outros</span>
+              <div class="flex-1 h-px bg-gray-100" />
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <button
+                v-for="tema in temasProntos"
+                :key="tema.nome"
+                type="button"
+                class="group relative rounded-xl border-2 overflow-hidden transition-all text-left"
+                :class="isTemaSelecionado(tema) ? 'border-gray-800 shadow-lg ring-1 ring-gray-800/20' : 'border-gray-200 hover:border-gray-300 hover:shadow-md'"
+                @click="aplicarTema(tema)"
+              >
+                <!-- Mini preview -->
+                <div class="h-8 w-full" :style="{ background: tema.cor_primaria_grad ? `linear-gradient(90deg, ${tema.cor_primaria}, ${tema.cor_primaria_grad})` : tema.cor_primaria }" />
+                <div class="p-2.5 space-y-1.5" :style="{ background: tema.cor_fundo }">
+                  <div class="flex gap-1.5">
+                    <div class="w-8 h-5 rounded" :style="{ background: tema.cor_sidebar_grad ? `linear-gradient(135deg, ${tema.cor_sidebar}, ${tema.cor_sidebar_grad})` : tema.cor_sidebar, border: '1px solid rgba(0,0,0,0.06)' }" />
+                    <div class="flex-1 h-5 rounded" :style="{ background: tema.cor_card_grad ? `linear-gradient(135deg, ${tema.cor_card}, ${tema.cor_card_grad})` : tema.cor_card, border: '1px solid rgba(0,0,0,0.06)' }" />
+                  </div>
+                  <p class="text-[10px] font-bold truncate" :style="{ color: tema.cor_card_texto }">{{ tema.nome }}</p>
+                </div>
+                <div v-if="isTemaSelecionado(tema)" class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-white shadow flex items-center justify-center">
+                  <svg class="w-2.5 h-2.5 text-gray-800" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -460,7 +498,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
                 </svg>
               </div>
-              <span class="text-xs font-bold" :style="{ color: form.cor_card_texto }">{{ form.nome_empresa || 'UpStudio' }}</span>
+              <span class="text-xs font-bold" :style="{ color: form.cor_card_texto }">{{ form.nome_empresa || 'Adega Digital' }}</span>
             </div>
             <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black" :style="{ background: previewPrimaryBg, color: form.cor_primaria_texto }">A</div>
           </div>
@@ -707,6 +745,21 @@ const previewCardBg = computed(() =>
     ? `linear-gradient(${form.grad_direction}, ${form.cor_card}, ${form.cor_card_grad})`
     : form.cor_card
 )
+
+const temasAdega = [
+  // Borgonha: vinho tinto profundo + dourado
+  { nome: 'Borgonha',      cor_primaria: '#7d1535', cor_primaria_texto: '#ffffff', cor_fundo: '#fdf8f5', cor_sidebar: '#7d1535', cor_card: '#ffffff',  cor_card_texto: '#3b1a1a', cor_primaria_grad: '#4a0e1f', cor_fundo_grad: null,     cor_sidebar_grad: '#4a0e1f', cor_card_grad: null,     grad_direction: '135deg', cor_botao: '#ffffff', cor_botao_texto: '#7d1535', cor_icone: '#ffffff' },
+  // Vinho Escuro: bordô escuro + âmbar
+  { nome: 'Vinho Escuro',  cor_primaria: '#9b1239', cor_primaria_texto: '#ffffff', cor_fundo: '#0d0407',  cor_sidebar: '#9b1239', cor_card: '#1a0a0f',  cor_card_texto: '#f5e6d0', cor_primaria_grad: '#c9a84c', cor_fundo_grad: null,     cor_sidebar_grad: '#7d1535', cor_card_grad: null,     grad_direction: '135deg', cor_botao: '#c9a84c', cor_botao_texto: '#3b1a1a', cor_icone: '#c9a84c' },
+  // Safira de Vinho: azul índigo + bordô
+  { nome: 'Cave',          cor_primaria: '#4a0e1f', cor_primaria_texto: '#ffffff', cor_fundo: '#f9f4f0',  cor_sidebar: '#4a0e1f', cor_card: '#ffffff',  cor_card_texto: '#2d1a22', cor_primaria_grad: '#7d1535', cor_fundo_grad: null,     cor_sidebar_grad: '#7d1535', cor_card_grad: null,     grad_direction: '160deg', cor_botao: '#ffffff', cor_botao_texto: '#4a0e1f', cor_icone: '#ffffff' },
+  // Rosé: rosa vinho suave
+  { nome: 'Rosé',          cor_primaria: '#c2395d', cor_primaria_texto: '#ffffff', cor_fundo: '#fff8fa',  cor_sidebar: '#c2395d', cor_card: '#ffffff',  cor_card_texto: '#4a1a2a', cor_primaria_grad: '#e85d8a', cor_fundo_grad: null,     cor_sidebar_grad: '#e85d8a', cor_card_grad: null,     grad_direction: '135deg', cor_botao: '#ffffff', cor_botao_texto: '#c2395d', cor_icone: '#ffffff' },
+  // Champagne: dourado âmbar premium
+  { nome: 'Champagne',     cor_primaria: '#b8862a', cor_primaria_texto: '#ffffff', cor_fundo: '#fffdf5',  cor_sidebar: '#b8862a', cor_card: '#ffffff',  cor_card_texto: '#3d2a00', cor_primaria_grad: '#e3b04b', cor_fundo_grad: null,     cor_sidebar_grad: '#e3b04b', cor_card_grad: null,     grad_direction: '135deg', cor_botao: '#ffffff', cor_botao_texto: '#b8862a', cor_icone: '#ffffff' },
+  // Barril: marrom carvalho + terracota
+  { nome: 'Barril',        cor_primaria: '#7c3a1e', cor_primaria_texto: '#ffffff', cor_fundo: '#fef9f5',  cor_sidebar: '#7c3a1e', cor_card: '#ffffff',  cor_card_texto: '#3b1a0a', cor_primaria_grad: '#b45309', cor_fundo_grad: null,     cor_sidebar_grad: '#b45309', cor_card_grad: null,     grad_direction: '135deg', cor_botao: '#ffffff', cor_botao_texto: '#7c3a1e', cor_icone: '#ffffff' },
+]
 
 const temasProntos = [
   { nome: 'Aurora',    cor_primaria: '#ec4899', cor_primaria_texto: '#ffffff', cor_fundo: '#ffffff', cor_sidebar: '#ec4899', cor_card: '#ffffff', cor_card_texto: '#374151', cor_primaria_grad: '#a855f7', cor_fundo_grad: null, cor_sidebar_grad: '#a855f7', cor_card_grad: null, grad_direction: '135deg', cor_botao: '#ffffff', cor_botao_texto: '#ec4899', cor_icone: '#ffffff' },

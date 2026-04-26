@@ -18,7 +18,7 @@
                 </svg>
               </div>
               <div>
-                <p class="text-xs font-bold text-pink-100 uppercase tracking-widest">UpStudio</p>
+                <p class="text-xs font-bold text-pink-100 uppercase tracking-widest">Adega Digital</p>
                 <h1 class="text-2xl font-black text-white leading-tight">
                   {{ funcionarioLogado ? `Olá, ${primeiroNome(funcionarioLogado.nome)}!` : 'Minhas Atividades' }}
                 </h1>
@@ -383,7 +383,7 @@
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.15),transparent_60%)]" />
         <div class="relative px-6 sm:px-10 py-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-pink-100 mb-1">UpStudio · Painel Admin</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-pink-100 mb-1">Adega Digital · Painel Admin</p>
             <h1 class="text-xl sm:text-3xl font-black text-white leading-tight">Visão Geral do Negócio</h1>
             <p class="text-sm text-gray-300/70 mt-1">{{ dataHoje }}</p>
           </div>
@@ -489,7 +489,7 @@
             <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">Faturamento / Mês</span>
           </div>
           <p class="relative text-lg sm:text-2xl font-black text-gray-900 truncate">{{ resumoLoading ? '...' : formatCurrency(faturamentoMes) }}</p>
-          <p class="relative text-[11px] text-gray-500 mt-1">agendamentos confirmados</p>
+          <p class="relative text-[11px] text-gray-500 mt-1">vendas concluídas</p>
         </div>
 
         <!-- Agendamentos do mês -->
@@ -498,7 +498,7 @@
 
           <div class="relative flex items-center gap-2 mb-3">
             <svg class="w-5 h-5 shrink-0" style="color: var(--color-card-texto, #374151); opacity: 0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
-            <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">Agendamentos / Mês</span>
+            <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">Vendas / Mês</span>
           </div>
           <p class="relative text-2xl font-black text-gray-900">{{ resumoLoading ? '...' : agendamentosMes }}</p>
           <p class="relative text-[11px] text-gray-500 mt-1">este mês</p>
@@ -556,7 +556,7 @@
             <span class="text-[10px] font-black uppercase tracking-widest text-gray-400">Ticket Médio</span>
           </div>
           <p class="relative text-lg sm:text-2xl font-black text-gray-900 truncate">{{ resumoLoading ? '...' : formatCurrency(ticketMedio) }}</p>
-          <p class="relative text-[11px] text-gray-500 mt-1">por agendamento este mês</p>
+          <p class="relative text-[11px] text-gray-500 mt-1">por venda este mês</p>
         </div>
 
         <!-- Produtos em estoque -->
@@ -740,7 +740,7 @@ async function aplicarFiltros() {
   const [clientesResp, agendamentosResp, contasResp, tarefasResp, produtosResp] = await Promise.all([
     supabase.from('clientes').select('ativo').eq('empresa_id', empresaId.value!),
     filtroOp.agendamentos
-      ? supabase.from('agendamentos').select('valor_total, data_hora, status').eq('empresa_id', empresaId.value!).gte('data_hora', inicio).lte('data_hora', fim + 'T23:59:59')
+      ? supabase.from('vendas').select('status, data_venda, vendas_itens(valor_total)').eq('empresa_id', empresaId.value!).gte('data_venda', inicio).lte('data_venda', fim)
       : Promise.resolve({ data: [], error: null }),
     filtroOp.contas
       ? supabase.from('contas_pagar').select('valor, data_vencimento, status').eq('empresa_id', empresaId.value!).gte('data_vencimento', inicio).lte('data_vencimento', fim)
@@ -758,9 +758,12 @@ async function aplicarFiltros() {
   clientesAtivos.value = clientes.filter((c: any) => c.ativo !== false).length
 
   const agendamentos = agendamentosResp.data ?? []
-  const confirmados = agendamentos.filter((a: any) => a.status !== 'cancelado')
+  const confirmados = agendamentos.filter((a: any) => a.status !== 'cancelada')
   agendamentosMes.value = agendamentos.length
-  faturamentoMes.value = confirmados.reduce((sum: number, a: any) => sum + Number(a.valor_total ?? 0), 0)
+  faturamentoMes.value = confirmados.reduce((sum: number, a: any) => {
+    const itensTotal = (a.vendas_itens ?? []).reduce((s: number, i: any) => s + Number(i.valor_total ?? 0), 0)
+    return sum + itensTotal
+  }, 0)
   ticketMedio.value = confirmados.length > 0 ? faturamentoMes.value / confirmados.length : 0
 
   const contas = (contasResp.data ?? []).filter((c: any) => c.status !== 'pago' && c.status !== 'cancelado')
@@ -1204,10 +1207,10 @@ function formatCurrency(val: number): string {
 }
 
 const atalhos = [
-  { to: '/agendamentos',  icon: 'calendar',       title: 'Agendamentos',  minPerfil: 'all'     },
-  { to: '/servicos',      icon: 'sparkles',       title: 'Serviços',      minPerfil: 'all'     },
-  { to: '/clientes',      icon: 'identification', title: 'Clientes',      minPerfil: 'all'     },
+  { to: '/vendas',        icon: 'receipt',        title: 'Vendas',        minPerfil: 'all'     },
   { to: '/estoque',       icon: 'package',        title: 'Estoque',       minPerfil: 'all'     },
+  { to: '/clientes',      icon: 'identification', title: 'Clientes',      minPerfil: 'all'     },
+  { to: '/produtos',      icon: 'catalog',        title: 'Produtos',      minPerfil: 'all'     },
   { to: '/funcionarios',  icon: 'users',          title: 'Funcionários',  minPerfil: 'manager' },
   { to: '/atividades',    icon: 'clipboard',      title: 'Atividades',    minPerfil: 'all'     },
   { to: '/contas-pagar',  icon: 'wallet',         title: 'Contas a Pagar', minPerfil: 'manager' },

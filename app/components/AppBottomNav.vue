@@ -29,10 +29,9 @@ const { isAdminOrGerente } = useAdmin()
 
 const allNavItems = [
   { to: '/',              icon: 'home',           label: 'Início',      minPerfil: 'all' },
-  { to: '/agendamentos',  icon: 'calendar',       label: 'Agenda',      minPerfil: 'all' },
-  { to: '/servicos',      icon: 'sparkles',       label: 'Serviços',    minPerfil: 'all' },
+  { to: '/vendas',        icon: 'receipt',        label: 'Vendas',      minPerfil: 'all' },
+  { to: '/estoque',       icon: 'package',        label: 'Adega',       minPerfil: 'all' },
   { to: '/clientes',      icon: 'identification', label: 'Clientes',    minPerfil: 'all' },
-  { to: '/estoque',       icon: 'package',        label: 'Estoque',     minPerfil: 'all' },
   { to: '/funcionarios',  icon: 'users',          label: 'Equipe',      minPerfil: 'manager' },
   { to: '/atividades',    icon: 'clipboard',      label: 'Atividades',  minPerfil: 'all' },
   { to: '/contas-pagar',  icon: 'wallet',         label: 'Contas',      minPerfil: 'manager' },

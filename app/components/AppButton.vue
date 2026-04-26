@@ -15,7 +15,7 @@ defineOptions({ name: 'AppButton' })
 
 withDefaults(
   defineProps<{
-    variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost'
+    variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'danger'
     size?: 'sm' | 'md' | 'lg'
     type?: 'button' | 'submit' | 'reset'
     disabled?: boolean
@@ -38,6 +38,7 @@ const variantClasses = {
   accent:    'bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent',
   outline:   'border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-white focus-visible:ring-primary',
   ghost:     'text-primary bg-transparent hover:bg-bg focus-visible:ring-primary',
+  danger:    'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500',
 }
 
 const sizeClasses = {

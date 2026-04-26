@@ -2,22 +2,22 @@
   <div class="w-full max-w-md">
     <!-- Cabeçalho fora do card -->
     <div class="flex flex-col items-center gap-3 mb-8">
-      <!-- Ícone Aurora -->
-      <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shadow-pink-900/40" style="background: linear-gradient(135deg, #ec4899, #a855f7)">
+      <!-- Ícone Adega -->
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, #7d1535, #4a0e1f);box-shadow:0 8px 24px rgba(125,21,53,0.5)">
         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.68-1.28 2.68H4.08c-1.31 0-2.28-1.68-1.28-2.68L4.2 15.3"/>
         </svg>
       </div>
       <div class="text-center">
-        <h1 class="text-2xl font-black tracking-tight" style="background: linear-gradient(135deg, #ec4899, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text">Glow Up Studio</h1>
-        <p class="text-sm text-gray-500 mt-0.5">Sua plataforma de beleza</p>
+        <h1 class="text-2xl font-black tracking-tight" style="background: linear-gradient(135deg, #c9a84c, #9b2335); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text">Adega Digital</h1>
+        <p class="text-sm text-gray-500 mt-0.5">Gestão para adegas</p>
       </div>
     </div>
 
-    <!-- Card -->
-    <div class="rounded-2xl border border-pink-100 shadow-xl shadow-pink-100/60 p-8" style="background: #ffffff">
+      <!-- Card -->
+    <div class="rounded-2xl border shadow-xl p-8" style="background: #ffffff; border-color: rgba(125,21,53,0.12); box-shadow: 0 8px 32px rgba(125,21,53,0.08)">
       <!-- Abas -->
-      <div class="flex rounded-xl p-1 mb-6" style="background: #fdf2f8">
+      <div class="flex rounded-xl p-1 mb-6" style="background: #faf5f0">
         <button
           v-for="tab in tabs"
           :key="tab.key"
@@ -27,9 +27,8 @@
             activeTab === tab.key
               ? 'text-white shadow-sm'
               : 'text-gray-400 hover:text-gray-600',
-          activeTab === tab.key ? '' : '',
           ]"
-          :style="activeTab === tab.key ? 'background: linear-gradient(135deg, #ec4899, #a855f7)' : ''"
+          :style="activeTab === tab.key ? 'background: linear-gradient(135deg, #9b2335, #7d1535)' : ''"
           @click="activeTab = tab.key"
         >
           {{ tab.label }}
@@ -69,7 +68,7 @@
       <p v-if="authError" class="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-2.5 text-center">
         {{ authError }}
       </p>
-      <AppButton variant="secondary" size="lg" type="submit" :loading="authLoading" class="mt-2 w-full font-bold !text-white !border-0" style="background: linear-gradient(135deg, #ec4899, #a855f7)">
+      <AppButton variant="secondary" size="lg" type="submit" :loading="authLoading" class="mt-2 w-full font-bold !text-white !border-0" style="background: linear-gradient(135deg, #9b2335, #7d1535)">
         Entrar
       </AppButton>
     </form>
@@ -129,7 +128,7 @@
       <p v-if="registerSuccess" class="text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-4 py-2.5 text-center">
         Cadastro realizado! Verifique seu e-mail para confirmar a conta.
       </p>
-      <AppButton variant="secondary" size="lg" type="submit" :loading="authLoading" class="mt-2 w-full font-bold !text-white !border-0" style="background: linear-gradient(135deg, #ec4899, #a855f7)">
+      <AppButton variant="secondary" size="lg" type="submit" :loading="authLoading" class="mt-2 w-full font-bold !text-white !border-0" style="background: linear-gradient(135deg, #9b2335, #7d1535)">
         Criar conta
       </AppButton>
     </form>

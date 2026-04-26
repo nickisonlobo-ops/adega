@@ -79,10 +79,9 @@ const allNavSections = [
     title: 'Principal',
     items: [
       { to: '/', icon: 'home', label: 'Início', minPerfil: 'all' },
-      { to: '/agendamentos', icon: 'calendar', label: 'Agendamentos', minPerfil: 'all' },
-      { to: '/servicos', icon: 'sparkles', label: 'Serviços', minPerfil: 'all' },
+      { to: '/vendas', icon: 'receipt', label: 'Vendas', minPerfil: 'all' },
+      { to: '/estoque', icon: 'package', label: 'Adega / Estoque', minPerfil: 'all' },
       { to: '/clientes', icon: 'identification', label: 'Clientes', minPerfil: 'all' },
-      { to: '/estoque', icon: 'package', label: 'Estoque', minPerfil: 'all' },
     ],
   },
   {

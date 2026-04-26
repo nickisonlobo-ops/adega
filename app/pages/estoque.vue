@@ -146,11 +146,13 @@
               </td>
               <td class="px-5 py-3">
                 <div class="flex items-center gap-3">
-                  <div
-                    class="w-2 h-8 rounded-full shrink-0"
-                    :class="p.estoque <= 0 ? 'bg-red-400' : p.estoque <= 5 ? 'bg-pink-400' : 'bg-emerald-400'"
-                  />
-                  <span class="font-semibold text-gray-800 max-w-[180px] truncate">{{ p.nome }}</span>
+                  <div v-if="p.foto_url" class="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-gray-100 shadow-sm">
+                    <img :src="p.foto_url" :alt="p.nome" class="w-full h-full object-cover" />
+                  </div>
+                  <div v-else class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+                  </div>
+                  <span class="font-semibold text-gray-800 max-w-[160px] truncate">{{ p.nome }}</span>
                 </div>
               </td>
               <td class="px-5 py-3 text-gray-400 max-w-[200px] truncate">{{ p.descricao ?? '—' }}</td>
@@ -224,10 +226,46 @@
 
             <div class="overflow-y-auto flex-1 px-6 py-5">
               <div class="flex flex-col gap-4">
+
+                <!-- Upload de foto -->
+                <div class="flex flex-col gap-2">
+                  <label class="text-xs font-semibold text-gray-500">Foto do produto</label>
+
+                  <!-- Preview -->
+                  <div v-if="fotoPreview || fotoExistente" class="relative w-full h-40 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+                    <img :src="fotoPreview ?? fotoExistente!" alt="Preview" class="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      class="absolute top-2 right-2 w-7 h-7 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+                      @click="removerFoto"
+                    >
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- Drop zone -->
+                  <label v-else class="flex flex-col items-center justify-center gap-2 w-full h-32 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 hover:border-[#ff46a2] hover:bg-pink-50/40 cursor-pointer transition-colors">
+                    <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+                    <span class="text-xs font-medium text-gray-400">Clique para adicionar uma foto</span>
+                    <span class="text-[11px] text-gray-300">JPG, PNG ou WebP · máx. 5 MB</span>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" @change="onFotoChange" />
+                  </label>
+                </div>
+
                 <AppInput v-model="form.nome" label="Nome *" placeholder="Nome do Produto" />
                 <AppInput v-model="form.descricao" label="Descrição" placeholder="Descrição opcional" />
                 <div class="grid grid-cols-2 gap-3">
-                  <AppInput v-model="form.preco" label="Preço (R$) *" type="number" placeholder="0,00" />
+                  <div class="flex flex-col gap-1.5 w-full">
+                    <label class="text-sm font-medium text-inherit">Preço (R$) *</label>
+                    <input
+                      :value="form.preco"
+                      type="text"
+                      inputmode="numeric"
+                      placeholder="0,00"
+                      class="w-full rounded-xl border bg-bg-surface px-4 py-2.5 text-base text-content placeholder:text-content-muted transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 border-border focus:border-primary focus:ring-primary"
+                      @input="onPrecoInput"
+                    />
+                  </div>
                   <AppInput v-model="form.estoque" label="Estoque *" type="number" placeholder="0" />
                 </div>
                 <div class="flex items-center gap-3">
@@ -342,6 +380,7 @@ interface Produto {
   estoque: number
   ativo: boolean
   empresa_id: number
+  foto_url: string | null
   created_at: string | null
 }
 
@@ -373,6 +412,36 @@ const filtrosAtivo = [
 ] as const
 
 const form = reactive({ nome: '', descricao: '', preco: '', estoque: '', ativo: true })
+const fotoFile     = ref<File | null>(null)
+const fotoPreview  = ref<string | null>(null)
+const fotoExistente = ref<string | null>(null)
+
+function onFotoChange(e: Event) {
+  const input = e.target as HTMLInputElement
+  const file = input.files?.[0] ?? null
+  fotoFile.value = file
+  if (file) {
+    fotoPreview.value = URL.createObjectURL(file)
+  }
+}
+
+function removerFoto() {
+  fotoFile.value = null
+  fotoPreview.value = null
+  fotoExistente.value = null
+}
+
+async function uploadFoto(produtoId: number): Promise<string | null> {
+  if (!fotoFile.value) return fotoExistente.value
+  const ext  = fotoFile.value.name.split('.').pop() ?? 'jpg'
+  const path = `${empresaId.value}/${produtoId}-${Date.now()}.${ext}`
+  const { error: upErr } = await supabase.storage
+    .from('produtos-fotos')
+    .upload(path, fotoFile.value, { upsert: true })
+  if (upErr) { modalError.value = upErr.message; return null }
+  const { data } = supabase.storage.from('produtos-fotos').getPublicUrl(path)
+  return data.publicUrl
+}
 
 const produtosAtivos = computed(() => produtos.value.filter(p => p.ativo).length)
 const estoqueBaixo   = computed(() => produtos.value.filter(p => p.estoque <= 5 && p.ativo).length)
@@ -417,6 +486,7 @@ async function fetchProdutos() {
 function abrirAdicionar() {
   adicionando.value = true; editando.value = null; modalError.value = null
   Object.assign(form, { nome: '', descricao: '', preco: '', estoque: '', ativo: true })
+  fotoFile.value = null; fotoPreview.value = null; fotoExistente.value = null
 }
 
 function fecharModal() { adicionando.value = false; editando.value = null }
@@ -426,38 +496,68 @@ function editProduto(p: Produto) {
   Object.assign(form, {
     nome: p.nome,
     descricao: p.descricao ?? '',
-    preco: String(p.preco),
+    preco: p.preco.toFixed(2).replace('.', ','),
     estoque: String(p.estoque),
     ativo: p.ativo,
   })
+  fotoFile.value = null
+  fotoPreview.value = null
+  fotoExistente.value = p.foto_url ?? null
 }
 
-function buildPayload() {
+function onPrecoInput(e: Event) {
+  const el = e.target as HTMLInputElement
+  // Mantém apenas dígitos
+  const digits = el.value.replace(/\D/g, '')
+  if (!digits) { form.preco = ''; el.value = ''; return }
+  // Trata os dígitos como centavos
+  const cents = parseInt(digits, 10)
+  const formatted = (cents / 100).toFixed(2).replace('.', ',')
+  form.preco = formatted
+  // Atualiza o campo sem mover o cursor para o início
+  el.value = formatted
+}
+
+function buildPayload(foto_url?: string | null) {
   return {
     nome:       form.nome.trim(),
     descricao:  form.descricao.trim() || null,
-    preco:      Number(form.preco) || 0,
+    preco:      Number(form.preco.replace(',', '.')) || 0,
     estoque:    Number(form.estoque) || 0,
     ativo:      form.ativo,
     empresa_id: empresaId.value!,
+    ...(foto_url !== undefined ? { foto_url } : {}),
   }
 }
 
 async function salvarAdicao() {
   if (!form.nome.trim()) { modalError.value = 'O nome é obrigatório.'; return }
   saving.value = true; modalError.value = null
-  const { error: e } = await supabase.from('produtos_casa_racao').insert(buildPayload())
+  // Insert first to get the ID, then upload photo
+  const { data: inserted, error: e } = await supabase
+    .from('produtos_casa_racao')
+    .insert(buildPayload(null))
+    .select('id')
+    .single()
+  if (e) { modalError.value = e.message; saving.value = false; return }
+  const produtoId = (inserted as { id: number }).id
+  if (fotoFile.value) {
+    const fotoUrl = await uploadFoto(produtoId)
+    if (!fotoUrl) { saving.value = false; return }
+    await supabase.from('produtos_casa_racao').update({ foto_url: fotoUrl }).eq('id', produtoId)
+  }
   saving.value = false
-  if (e) { modalError.value = e.message; return }
   fecharModal(); await fetchProdutos()
 }
 
 async function salvarEdicao() {
   if (!editando.value || !form.nome.trim()) { modalError.value = 'O nome é obrigatório.'; return }
   saving.value = true; modalError.value = null
+  const fotoUrl = await uploadFoto(editando.value.id)
+  if (fotoFile.value && !fotoUrl) { saving.value = false; return }
   const { error: e } = await supabase
     .from('produtos_casa_racao')
-    .update(buildPayload())
+    .update(buildPayload(fotoUrl))
     .eq('id', editando.value.id)
   saving.value = false
   if (e) { modalError.value = e.message; return }
